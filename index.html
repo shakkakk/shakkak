@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شكاك - لعبة الكلمات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="home-screen" class="screen active">
+            <h1 class="game-title">شكاك</h1>
+            <div class="input-group">
+                <input type="text" id="player-name" placeholder="أدخل اسمك" maxlength="15">
+            </div>
+            <div class="input-group">
+                <input type="text" id="room-code" placeholder="رمز الغرفة" maxlength="4">
+            </div>
+            <button id="join-room-btn" class="btn">دخول الغرفة</button>
+            <button id="create-room-btn" class="btn btn-secondary">إنشاء غرفة جديدة</button>
+        </div>
+
+        <div id="room-screen" class="screen">
+            <h2>رمز الغرفة: <span id="display-room-code" class="room-code"></span></h2>
+            <h3>اللاعبون في الغرفة:</h3>
+            <ul id="players-list" class="players-list"></ul>
+            <div class="room-actions">
+                <button id="start-game-btn" class="btn" disabled>بدء اللعب</button>
+                <p id="player-count-warning" class="warning-text">يجب أن يكون عدد اللاعبين بين 2 و 6.</p>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <h2 id="game-status-text">جاري اللعب...</h2>
+            <div class="game-board">
+                <div class="card-container">
+                    <div id="player-card" class="card">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <p class="card-title">دورك</p>
+                            </div>
+                            <div class="card-back">
+                                <p id="card-word" class="card-word"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="timer-display" class="timer-display">50</div>
+                <div id="qa-section" class="qa-section">
+                    </div>
+                <div id="input-section" class="input-section">
+                    <input type="text" id="question-input" placeholder="اكتب سؤالك عن الكلمة...">
+                    <button id="submit-question-btn" class="btn">إرسال</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="voting-screen" class="screen">
+            <h2>من هو الشكاك (الامبوستر)؟</h2>
+            <div id="voting-players-container" class="voting-players-container">
+                </div>
+            <p id="vote-message" class="vote-message"></p>
+        </div>
+
+        <div id="end-game-screen" class="screen">
+            <div id="end-game-result" class="end-game-result">
+                </div>
+            <button id="new-game-btn" class="btn">بدء لعبة جديدة</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+    <script>
+        // قم بوضع إعدادات Firebase الخاصة بك هنا
+        const firebaseConfig = {
+            apiKey: "AIzaSyAcIwwapktH2nxyZczVKFacTrLh1o-EgdM",
+            authDomain: "shakkak-8f90f.firebaseapp.com",
+            databaseURL: "https://shakkak-8f90f-default-rtdb.firebaseio.com",
+            projectId: "shakkak-8f90f",
+            storageBucket: "shakkak-8f90f.firebasestorage.app",
+            messagingSenderId: "1039276785290",
+            appId: "1:1039276785290:web:ed874a451b37fb3210f773",
+            measurementId: "G-QRH0Z1HM5R"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
